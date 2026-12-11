@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bingo de Outro Mundo</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <div class="aurora" aria-hidden="true"></div>
+
+  <main id="app">
+    <header class="topbar">
+      <h1 class="logo">Bingo <span>de Outro Mundo</span></h1>
+      <div class="topbar__actions">
+        <button id="btn-theme" class="icon-btn" aria-label="Alternar tema">◐</button>
+        <button id="btn-reset" class="icon-btn" aria-label="Reiniciar partida">⟲</button>
+      </div>
+    </header>
+
+    <section class="stage" aria-labelledby="stage-title">
+      <p class="eyebrow" id="stage-title">Último sorteio</p>
+      <div id="last-ball" class="ball ball--xl" aria-live="polite">—</div>
+      <p id="draw-count" class="muted">0 de 75 sorteados</p>
+      <button id="btn-draw" class="btn btn--primary">Sortear número</button>
+      <ol id="history" class="history" aria-label="Números já sorteados"></ol>
+    </section>
+
+    <section class="cards-area" aria-labelledby="cards-title">
+      <h2 id="cards-title" class="section-title">Suas cartelas</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <template id="tpl-card">
+    <article class="card">
+      <h3 class="card__name"></h3>
+      <div class="card__grid"></div>
+    </article>
+  </template>
+
+  <dialog id="dialog-win" class="dialog">…</dialog>
+
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/bingo.js" defer></script>
+</body>
+</html>
