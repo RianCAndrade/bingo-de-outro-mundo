@@ -164,14 +164,6 @@
     text-align: center;
   }
 
-  .history {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--s-2);
-    max-width: 660px;
-  }
-
   .cards-area {
     display: grid;
     gap: var(--s-4);
@@ -412,3 +404,203 @@
     white-space: nowrap;
   }
 }
+
+/* ============================================================
+   BOARD — panorama dos 75 números
+   (blocos reabertos de propósito; a prioridade continua sendo
+    a do @layer lá do topo do arquivo)
+   ============================================================ */
+@layer layout {
+  .board-area {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+
+  @media (max-width: 900px) {
+    .board {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .board {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+
+@layer components {
+  .board__num {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition:
+      opacity 0.35s var(--ease),
+      background 0.35s,
+      border-color 0.35s,
+      color 0.35s;
+  }
+
+  /* já sorteado: apagado em relação aos que faltam */
+  .board__num.is-drawn {
+    opacity: 0.22;
+    color: var(--muted);
+    background: transparent;
+    border-color: var(--border);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(0.4);
+    transform: none;
+    box-shadow: none;
+  }
+  
+}
+
+@layer components {
+  .ball.is-spin {
+    filter: blur(0.7px) saturate(150%) brightness(1.08);
+    animation: ball-buzz 0.18s infinite alternate;
+  }
+
+  @keyframes ball-buzz {
+    from { transform: translateY(-1px) rotate(-0.4deg); }
+    to   { transform: translateY(1px) rotate(0.4deg); }
+  }
+}
+
+
+@layer layout {
+  .players {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .section-head__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .player-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .player-form .input {
+    flex: 1 1 220px;
+  }
+
+  .players__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+}
+
+@layer components {
+  .input {
+    padding: var(--s-3) var(--s-4);
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input::placeholder { color: var(--muted); }
+
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px hsl(258 100% 68% / 0.25);
+  }
+
+  .input.is-invalid {
+    border-color: #ff5c7a;
+    box-shadow: 0 0 0 3px hsl(345 100% 68% / 0.22);
+    animation: shake 0.3s;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    padding: var(--s-1) var(--s-1) var(--s-1) var(--s-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(10px);
+  }
+
+  .chip__main {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding: var(--s-1) 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .chip__main:hover { color: var(--accent); }
+
+  .chip__wins {
+    padding: 0 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #08181a;
+    background: linear-gradient(100deg, var(--accent-2), #86e3d4);
+    border-radius: var(--radius-full);
+  }
+
+  .chip__remove {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--muted);
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .chip__remove:hover {
+    background: hsl(345 80% 60% / 0.18);
+    color: #ff8095;
+  }
+
+  @keyframes shake {
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+}
+
+.player-form[hidden] { display: none; }

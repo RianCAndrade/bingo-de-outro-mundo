@@ -1,45 +1,77 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bingo de Outro Mundo</title>
+  <meta name="description" content="Sorteador de bingo: o progresso fica salvo no seu navegador." />
+  <meta name="theme-color" content="#07060f" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-    <div class="aurora" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
 
   <main id="app">
     <header class="topbar">
       <h1 class="logo">Bingo <span>de Outro Mundo</span></h1>
       <div class="topbar__actions">
-        <button id="btn-theme" class="icon-btn" aria-label="Alternar tema">◐</button>
-        <button id="btn-reset" class="icon-btn" aria-label="Reiniciar partida">⟲</button>
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Alternar tema">◐</button>
+        <button id="btn-reset" class="icon-btn" type="button" aria-label="Reiniciar partida">⟲</button>
       </div>
     </header>
+    <section class="players" aria-labelledby="players-title">
+  <div class="section-head">
+    <h2 id="players-title" class="section-title">Participantes</h2>
+
+    <div class="section-head__actions">
+      <p id="players-count" class="muted" aria-live="polite">0 participantes</p>
+      <button id="btn-add-player" class="icon-btn" type="button"
+              aria-label="Adicionar participante" aria-expanded="false"
+              aria-controls="player-form">+</button>
+    </div>
+  </div>
+
+  <form id="player-form" class="player-form" autocomplete="off" hidden>
+    <label class="sr-only" for="player-name">Nome do participante</label>
+    <input id="player-name" class="input" type="text" maxlength="24"
+           placeholder="Nome do participante" required />
+    <button class="btn" type="submit">Adicionar</button>
+  </form>
+
+  <p id="players-empty" class="muted">Adicione os participantes no + acima.</p>
+  <ul id="players" class="players__list"></ul>
+</section>
+
+<template id="tpl-player">
+  <li class="chip">
+    <button class="chip__main" type="button">
+      <span class="chip__name"></span>
+      <span class="chip__wins" hidden></span>
+    </button>
+    <button class="chip__remove" type="button" aria-label="Remover participante">×</button>
+  </li>
+</template>
 
     <section class="stage" aria-labelledby="stage-title">
       <p class="eyebrow" id="stage-title">Último sorteio</p>
-      <div id="last-ball" class="ball ball--xl" aria-live="polite">—</div>
+      <div id="last-ball" class="ball ball--xl">—</div>
       <p id="draw-count" class="muted">0 de 75 sorteados</p>
-      <button id="btn-draw" class="btn btn--primary">Sortear número</button>
-      <ol id="history" class="history" aria-label="Números já sorteados"></ol>
+      <button id="btn-draw" class="btn btn--primary" type="button">Sortear número</button>
+      <p id="announcer" class="sr-only" aria-live="polite"></p>
     </section>
 
-    <section class="cards-area" aria-labelledby="cards-title">
-      <h2 id="cards-title" class="section-title">Suas cartelas</h2>
-      <div id="cards" class="cards"></div>
+    <section class="board-area" aria-labelledby="board-title">
+      <div class="section-head">
+        <h2 id="board-title" class="section-title">Números Sorteados</h2>
+        <p id="board-hint" class="muted">75 restantes</p>
+      </div>
+      <div id="board" class="board"></div>
     </section>
   </main>
-
-  <template id="tpl-card">
-    <article class="card">
-      <h3 class="card__name"></h3>
-      <div class="card__grid"></div>
-    </article>
-  </template>
-
-  <dialog id="dialog-win" class="dialog">…</dialog>
 
   <script src="./js/storage.js" defer></script>
   <script src="./js/bingo.js" defer></script>
