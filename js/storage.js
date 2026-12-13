@@ -58,8 +58,8 @@ function saveState(state) {
   }
 }
 
-function clearState() {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {}
-}
+// function clearState() {
+//   try {
+//     localStorage.removeItem(STORAGE_KEY);
+//   } catch {}
+// }

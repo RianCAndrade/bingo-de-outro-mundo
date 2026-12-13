@@ -239,7 +239,6 @@ function renderPlayers() {
   const total = state.players.length;
   els.playersCount.textContent = total === 1 ? '1 participante' : `${total} participantes`;
   els.playersEmpty.hidden = total > 0;
-  els.playersEmpty.hidden = total > 0;
   els.roster.hidden = total === 0;   // sem nomes, o painel lateral nem aparece
 }
 
