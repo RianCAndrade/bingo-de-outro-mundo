@@ -603,4 +603,35 @@
   }
 }
 
-.player-form[hidden] { display: none; }
+@layer layout {
+  .player-form-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    margin-block: 0;
+    opacity: 1;
+    transition:
+      grid-template-rows 0.28s var(--ease),
+      opacity 0.2s var(--ease),
+      margin-block 0.28s var(--ease);
+  }
+
+  .player-form-wrap[data-open="false"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    /* come o gap do grid pai enquanto está recolhido */
+    margin-block: calc(var(--s-3) * -1);
+  }
+
+  .player-form-wrap > .player-form {
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px; /* espaço pro anel de foco não ser cortado */
+  }
+}
+
+@layer components {
+  .icon-btn.is-open {
+    transform: rotate(45deg);
+    border-color: var(--border-strong);
+  }
+}

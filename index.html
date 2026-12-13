@@ -35,12 +35,14 @@
     </div>
   </div>
 
-  <form id="player-form" class="player-form" autocomplete="off" hidden>
-    <label class="sr-only" for="player-name">Nome do participante</label>
-    <input id="player-name" class="input" type="text" maxlength="24"
-           placeholder="Nome do participante" required />
-    <button class="btn" type="submit">Adicionar</button>
-  </form>
+  <div id="player-form-wrap" class="player-form-wrap" data-open="false" inert>
+    <form id="player-form" class="player-form" autocomplete="off" hidden>
+      <label class="sr-only" for="player-name">Nome do participante</label>
+      <input id="player-name" class="input" type="text" maxlength="24"
+             placeholder="Nome do participante" required />
+      <button class="btn" type="submit">Adicionar</button>
+    </form>
+  </div>
 
   <p id="players-empty" class="muted">Adicione os participantes no + acima.</p>
   <ul id="players" class="players__list"></ul>

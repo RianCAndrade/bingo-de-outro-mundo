@@ -22,7 +22,8 @@ const els = {
   playersList: document.getElementById('players'),
   playersCount: document.getElementById('players-count'),
   playersEmpty: document.getElementById('players-empty'),
-  tplPlayer: document.getElementById('tpl-player')
+  tplPlayer: document.getElementById('tpl-player'),
+  playerFormWrap: document.getElementById('player-form-wrap')
 };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -299,6 +300,16 @@ function closePlayerForm() {
   els.btnAddPlayer.setAttribute('aria-expanded', 'false');
 }
 
+function setPlayerForm(open, focusButton = false) {
+  els.playerFormWrap.dataset.open = String(open);
+  els.playerFormWrap.inert = !open;
+  els.btnAddPlayer.setAttribute('aria-expanded', String(open));
+  els.btnAddPlayer.classList.toggle('is-open', open);
+
+  if (open) els.playerName.focus();
+  else if (focusButton) els.btnAddPlayer.focus();
+}
+
 /* ---------- init ---------- */
 
 restoreTheme();
@@ -327,6 +338,10 @@ document.addEventListener('keydown', e => {
 });
 
 els.btnAddPlayer.addEventListener('click', () => {
+  setPlayerForm(els.playerFormWrap.dataset.open !== 'true', true);
+});
+
+els.btnAddPlayer.addEventListener('click', () => {
   if (els.playerForm.hidden) openPlayerForm();
   else closePlayerForm();
 });
@@ -347,6 +362,10 @@ els.playerForm.addEventListener('submit', e => {
 
 els.playerName.addEventListener('input', () => {
   els.playerName.classList.remove('is-invalid');
+});
+
+els.playerName.addEventListener('keydown', e => {
+  if (e.key === 'Escape') setPlayerForm(false, true);
 });
 
 els.playerName.addEventListener('keydown', e => {
