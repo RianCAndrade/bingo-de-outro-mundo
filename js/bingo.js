@@ -23,7 +23,8 @@ const els = {
   playersCount: document.getElementById('players-count'),
   playersEmpty: document.getElementById('players-empty'),
   tplPlayer: document.getElementById('tpl-player'),
-  playerFormWrap: document.getElementById('player-form-wrap')
+  playerFormWrap: document.getElementById('player-form-wrap'),
+  roster: document.getElementById('roster')
 };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -238,6 +239,8 @@ function renderPlayers() {
   const total = state.players.length;
   els.playersCount.textContent = total === 1 ? '1 participante' : `${total} participantes`;
   els.playersEmpty.hidden = total > 0;
+  els.playersEmpty.hidden = total > 0;
+  els.roster.hidden = total === 0;   // sem nomes, o painel lateral nem aparece
 }
 
 function addPlayer(rawName) {
@@ -289,16 +292,16 @@ function awardWin(id) {
     `${player.name} ganhou. ${player.wins} prêmio(s). Novo bingo iniciado.`;
 }
 
-function openPlayerForm() {
-  els.playerForm.hidden = false;
-  els.btnAddPlayer.setAttribute('aria-expanded', 'true');
-  els.playerName.focus();
-}
+// function openPlayerForm() {
+//   els.playerForm.hidden = false;
+//   els.btnAddPlayer.setAttribute('aria-expanded', 'true');
+//   els.playerName.focus();
+// }
 
-function closePlayerForm() {
-  els.playerForm.hidden = true;
-  els.btnAddPlayer.setAttribute('aria-expanded', 'false');
-}
+// function closePlayerForm() {
+//   els.playerForm.hidden = true;
+//   els.btnAddPlayer.setAttribute('aria-expanded', 'false');
+// }
 
 function setPlayerForm(open, focusButton = false) {
   els.playerFormWrap.dataset.open = String(open);
@@ -341,10 +344,10 @@ els.btnAddPlayer.addEventListener('click', () => {
   setPlayerForm(els.playerFormWrap.dataset.open !== 'true', true);
 });
 
-els.btnAddPlayer.addEventListener('click', () => {
-  if (els.playerForm.hidden) openPlayerForm();
-  else closePlayerForm();
-});
+// els.btnAddPlayer.addEventListener('click', () => {
+//   if (els.playerForm.hidden) openPlayerForm();
+//   else closePlayerForm();
+// });
 
 els.playerForm.addEventListener('submit', e => {
   e.preventDefault();
@@ -368,9 +371,9 @@ els.playerName.addEventListener('keydown', e => {
   if (e.key === 'Escape') setPlayerForm(false, true);
 });
 
-els.playerName.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closePlayerForm();
-});
+// els.playerName.addEventListener('keydown', e => {
+//   if (e.key === 'Escape') closePlayerForm();
+// });
 
 els.playersList.addEventListener('click', e => {
   const removeBtn = e.target.closest('.chip__remove');

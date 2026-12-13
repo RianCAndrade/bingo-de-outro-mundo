@@ -23,17 +23,18 @@
         <button id="btn-reset" class="icon-btn" type="button" aria-label="Reiniciar partida">⟲</button>
       </div>
     </header>
-    <section class="players" aria-labelledby="players-title">
-  <div class="section-head">
-    <h2 id="players-title" class="section-title">Participantes</h2>
 
-    <div class="section-head__actions">
-      <p id="players-count" class="muted" aria-live="polite">0 participantes</p>
-      <button id="btn-add-player" class="icon-btn" type="button"
-              aria-label="Adicionar participante" aria-expanded="false"
-              aria-controls="player-form">+</button>
-    </div>
-  </div>
+    <section class="players" aria-labelledby="players-title">
+      <div class="section-head">
+        <h2 id="players-title" class="section-title">Participantes</h2>
+
+        <div class="section-head__actions">
+          <p id="players-count" class="muted" aria-live="polite">0 participantes</p>
+          <button id="btn-add-player" class="icon-btn" type="button"
+                  aria-label="Adicionar participante" aria-expanded="false"
+                  aria-controls="player-form">+</button>
+        </div>
+      </div>
 
   <div id="player-form-wrap" class="player-form-wrap" data-open="false" inert>
     <form id="player-form" class="player-form" autocomplete="off" hidden>
@@ -45,8 +46,12 @@
   </div>
 
   <p id="players-empty" class="muted">Adicione os participantes no + acima.</p>
-  <ul id="players" class="players__list"></ul>
+  <!-- <ul id="players" class="players__list"></ul> -->
 </section>
+
+<aside id="roster" class="roster" aria-label="Nomes dos participantes">
+  <ul id="players" class="players__list"></ul>
+</aside>
 
 <template id="tpl-player">
   <li class="chip">

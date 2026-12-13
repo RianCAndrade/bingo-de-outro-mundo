@@ -21,7 +21,7 @@
     --accent: #7c5cff;
     --accent-2: #25d0c0;
 
-    --radius-sm: 10px;
+    --radius-sm: 100px;
     --radius: 16px;
     --radius-lg: 24px;
     --radius-full: 999px;
@@ -633,5 +633,89 @@
   .icon-btn.is-open {
     transform: rotate(45deg);
     border-color: var(--border-strong);
+  }
+}
+
+
+
+@layer layout {
+  #app {
+    width: min(1240px, 100% - 2 * var(--s-5));
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+    grid-template-areas:
+      "topbar  topbar"
+      "players  players"
+      "roster  stage"
+      "roster  board";
+    align-items: start;
+    column-gap: var(--s-6);
+    row-gap: var(--s-8);
+  }
+
+  .topbar     { grid-area: topbar; }
+  .players    { grid-area: players; }
+  .stage      { grid-area: stage; }
+  .board-area { grid-area: board; }
+
+  .roster {
+    grid-area: roster;
+    position: sticky;
+    top: var(--s-5);
+    display: grid;
+    gap: var(--s-2);
+    max-height: calc(100dvh - var(--s-6));
+    overflow-y: auto;
+    padding: var(--s-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(14px);
+  }
+
+  .roster[hidden] { display: none; }
+
+  .players__list {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  @media (max-width: 1024px) {
+    #app {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "topbar"
+        "players"
+        "roster"
+        "stage"
+        "board";
+      row-gap: var(--s-7);
+    }
+
+    .roster {
+      position: static;
+      max-height: none;
+    }
+  }
+}
+
+@layer components {
+  .players__list .chip {
+    width: 100%;
+    padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+    border-radius: var(--radius);
+  }
+
+  .players__list .chip__main {
+    flex: 1;
+    min-width: 0;
+    justify-content: space-between;
+  }
+
+  .players__list .chip__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
