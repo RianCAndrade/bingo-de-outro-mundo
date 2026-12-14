@@ -633,12 +633,12 @@
   #app {
     width: min(1240px, 100% - 2 * var(--s-5));
     display: grid;
-    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(220px, 280px);
     grid-template-areas:
-      "topbar  topbar"
-      "players  players"
-      "roster  stage"
-      "roster  board";
+      "topbar  topbar  topbar"
+      "players players players"
+      "roster  stage   history"
+      "roster  board   history";
     align-items: start;
     column-gap: var(--s-6);
     row-gap: var(--s-8);
@@ -650,6 +650,15 @@
     /* display: grid; */
     gap: var(--s-8);
   }
+  .history-panel { grid-area: history; }
+  /* .panel {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+} */
 
   .topbar     { grid-area: topbar; }
   .players    { grid-area: players; }

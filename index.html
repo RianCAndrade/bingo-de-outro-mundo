@@ -35,7 +35,7 @@
                   aria-controls="player-form">+</button>
         </div>
       </div>
-
+      
   <div id="player-form-wrap" class="player-form-wrap" data-open="false" inert>
     <form id="player-form" class="player-form" autocomplete="off">
       <label class="sr-only" for="player-name">Nome do participante</label>
@@ -78,6 +78,15 @@
       </div>
       <div id="board" class="board"></div>
     </section>
+    <aside id="history-panel" class="panel history-panel" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 id="history-title" class="section-title">Sorteados</h2>
+        <p id="board-hint" class="muted">75 restantes</p>
+      </div>
+
+      <ol id="history" class="history"></ol>
+      <p id="history-empty" class="muted">Nenhum número ainda.</p>
+    </aside>
   </main>
 
   <script src="./js/storage.js" defer></script>
