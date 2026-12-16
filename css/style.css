@@ -726,3 +726,21 @@
     white-space: nowrap;
   }
 }
+
+
+@layer layout {
+  .history {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--s-2);
+    justify-items: center;
+  }
+
+  .history .ball {
+    width: 100%;
+    max-width: 40px;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: 0.78rem;
+  }
+}

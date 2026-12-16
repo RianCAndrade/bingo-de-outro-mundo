@@ -24,7 +24,9 @@ const els = {
   playersEmpty: document.getElementById('players-empty'),
   tplPlayer: document.getElementById('tpl-player'),
   playerFormWrap: document.getElementById('player-form-wrap'),
-  roster: document.getElementById('roster')
+  roster: document.getElementById('roster'),
+  history: document.getElementById('history'),
+  historyEmpty: document.getElementById('history-empty'),
 };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -122,6 +124,25 @@ function updateBoard() {
   }
 }
 
+function renderHistory() {
+  els.history.replaceChildren();
+
+  const frag = document.createDocumentFragment();
+
+  for (const n of state.drawn) {
+    const li = document.createElement('li');
+    li.className = 'ball ball--sm';
+    li.dataset.col = columnOf(n);
+    li.textContent = n;
+    frag.append(li);
+  }
+
+  els.history.append(frag);
+  els.historyEmpty.hidden = state.drawn.length > 0;
+}
+
+
+
 function updateHud() {
   const total = state.drawn.length;
   const finished = total >= MAX_NUM;
@@ -160,9 +181,10 @@ function drawNumber() {
   spinning = true;
   updateHud();
 
-  spinTo(pick).then(() => {
+ spinTo(pick).then(() => {
     spinning = false;
     updateBoard();
+    renderHistory();          // ← nova linha
     updateHud();
     els.announcer.textContent = `Número sorteado: ${pick}`;
   });
