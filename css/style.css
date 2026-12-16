@@ -421,17 +421,17 @@
     gap: var(--s-2);
   }
 
-  /* @media (max-width: 900px) {
-    .board {
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-    }
-  } */
+@media (max-width: 1024px) {
+  .board {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
 
-  /* @media (max-width: 560px) {
-    .board {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-  } */
+@media (max-width: 560px) {
+  .board {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
 }
 
 @layer components {
@@ -648,7 +648,7 @@
     margin-inline: auto;
     padding-block: var(--s-5) var(--s-8);
     /* display: grid; */
-    gap: var(--s-8);
+    /* gap: var(--s-8); */
   }
   .history-panel { grid-area: history; }
   /* .panel {
@@ -689,23 +689,32 @@
   }
 
   @media (max-width: 1024px) {
-    #app {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        "topbar"
-        "players"
-        "roster"
-        "stage"
-        "board";
-      row-gap: var(--s-7);
-    }
+  #app {
+    width: min(1240px, 100% - 2 * var(--s-4));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "topbar"
+      "players"
+      "roster"
+      "stage"
+      "history"
+      "board";
+    row-gap: var(--s-6);
+  }
 
-    .roster {
-      position: static;
-      max-height: none;
-    }
+  .roster {
+    position: static;
+    max-height: none;
   }
 }
+
+@media (max-width: 560px) {
+  .chip__remove { width: 32px; height: 32px; }   /* hoje 26px, difícil de acertar com o dedo */
+  .history .ball { max-width: 44px; }
+  .ball--xl { width: 132px; height: 132px; font-size: 2.7rem; }
+}
+
+
 
 @layer components {
   .players__list .chip {
@@ -743,4 +752,6 @@
     aspect-ratio: 1;
     font-size: 0.78rem;
   }
+}
+
 }
