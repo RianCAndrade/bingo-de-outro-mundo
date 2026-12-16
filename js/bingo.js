@@ -199,6 +199,7 @@ function resetGame() {
 
   paintEmptyBall();
   updateBoard();
+  renderHistory();
   updateHud();
   els.announcer.textContent = 'Sorteio reiniciado.';
 }
@@ -306,6 +307,7 @@ function awardWin(id) {
 
   paintEmptyBall();
   updateBoard();
+  renderHistory();
   updateHud();
   renderPlayers();
 
@@ -339,6 +341,7 @@ function setPlayerForm(open, focusButton = false) {
 restoreTheme();
 buildBoard();
 updateBoard();
+renderHistory();
 updateHud();
 renderPlayers();
 
